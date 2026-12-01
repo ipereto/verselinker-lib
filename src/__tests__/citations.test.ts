@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findCitations, linkify, parseReference, toUrl } from '../index';
+import { bookByName, findCitations, linkify, parseReference, toUrl } from '../index';
 
 const B = 'https://www.tbsonlinebible.com/#es_';
 const urlsOf = (text: string) => findCitations(text).map((c) => c.url);
@@ -178,5 +178,37 @@ describe('linkify (C1)', () => {
     expect(linkify(input)).toEqual(first);
     expect(findCitations(input)).toEqual(findCitations(input));
     expect(input).toBe('Jn 3:16; Sal 23');
+  });
+});
+
+describe('reglas aprobadas durante la construcción', () => {
+  it('en el texto el libro solo se reconoce con mayúscula inicial (C4)', () => {
+    expect(findCitations('mi 2 hijos')).toEqual([]);
+    expect(findCitations('he 3 veces')).toEqual([]);
+    expect(urlsOf('Mi 5:2')).toEqual([`${B}MIC_5_2`]);
+  });
+
+  it('parseReference y bookByName aceptan minúsculas (C3)', () => {
+    expect(bookByName('juan')).toBe('JHN');
+    expect(parseReference('jn 3:16')).toEqual({ book: 'JHN', chapter: 3, verseStart: 16 });
+  });
+
+  it('un versículo mayor que 176 no se enlaza, pero 176 sí (C4)', () => {
+    expect(findCitations('Sal 119:177')).toEqual([]);
+    expect(findCitations('Jn 3:1-177')).toEqual([]);
+    expect(urlsOf('Sal 119:176')).toEqual([`${B}PSA_119_176`]);
+  });
+
+  it('"Sal 23-24" enlaza solo el capítulo 23 (C2)', () => {
+    expect(urlsOf('Sal 23-24')).toEqual([`${B}PSA_23`]);
+  });
+
+  it('"Jn 3:16a" no se enlaza (C4)', () => {
+    expect(findCitations('Jn 3:16a')).toEqual([]);
+  });
+
+  it('en "3 Juan 3:16" se enlaza "Juan 3:16" (C1)', () => {
+    expect(urlsOf('3 Juan 3:16')).toEqual([`${B}JHN_3_16`]);
+    expect(textsOf('3 Juan 3:16')).toEqual(['Juan 3:16']);
   });
 });
