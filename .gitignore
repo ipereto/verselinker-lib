@@ -1,3 +1,4 @@
 node_modules
-dist
-.vitest
+coverage
+.DS_Store
+# dist/ SE VERSIONA: los proyectos que usan la librería la instalan desde GitHub.
