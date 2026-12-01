@@ -32,7 +32,7 @@ Quien escribe una cita en español ("Juan 3:16", "1 Co 13:4-7", "Sal 23") obtien
 **Reconocimiento en un texto**
 - El libro se reconoce en un texto solo si su nombre empieza con mayúscula: "Mi 5:2" enlaza, "mi 2 hijos" no. Motivo: Mi, He, Is, Am y Os son también palabras comunes.
 - ⚠️ Consecuencia: al inicio de una oración esas palabras sí se enlazan, porque la regla solo exige mayúscula inicial ("He 3 veces…" da `HEB_3`).
-- La cita no puede estar pegada a letras o números, ni seguir con otro `:n` o `-n` no reconocido: "Jn 3:16a" y "Jn 3:1600" no enlazan.
+- La cita no puede estar pegada a letras o números, ni seguir con otro `:n` o `-n` no reconocido: "Jn 3:16a" y "Jn 3:1600" no enlazan. Un capítulo sin versículo tampoco puede seguir con `,n` pegado.
 - La puntuación final no entra en la cita: "(Jn 3:16)." enlaza "Jn 3:16".
 - Con `parseReference` y `bookByName` el libro también vale en minúsculas ("jn 3:16").
 - "3 Juan 3:16" enlaza "Juan 3:16": "3 Juan" tiene un solo capítulo, así que no es una cita válida y se toma "Juan 3:16".
@@ -47,6 +47,9 @@ Quien escribe una cita en español ("Juan 3:16", "1 Co 13:4-7", "Sal 23") obtien
 - Ningún capítulo pasa de 176 versículos: un versículo mayor que 176 no se enlaza, pero 176 sí ("Sal 119:176").
 - Capítulo o versículo cero, capítulo fuera del libro y rango invertido no se enlazan.
 - En una lista con comas solo se enlaza el primer rango: "Jn 3:16,18" → `JHN_3_16`.
+- La coma pegada al capítulo separa el versículo, igual que `:` y `.`, si antes no hubo `:` ni `.`: "Jn 3,16" → `JHN_3_16`; "Jn 3,16-18" → `JHN_3_16,17,18`; "Jud 1,3" → `JUD_1_3`. Tras el guion del rango nunca separa versículo: "Jn 3:16-18,20" enlaza "Jn 3:16-18".
+- Con espacio tras la coma el número sigue siendo capítulo: "Sal 23, 24" → `PSA_23`; "Jn 3, 16" → `JHN_3`.
+- ⚠️ Sin espacio, "Sal 23,24" es Salmo 23, versículo 24. "Jn 3,16a" y "Jn 3,1600" no enlazan, y "Gn 1,200" tampoco (versículo imposible).
 - Un rango de un solo versículo ("Jn 3:16-16") queda como "Jn 3:16".
 
 **Contenido**

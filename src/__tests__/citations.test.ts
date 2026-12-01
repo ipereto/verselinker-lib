@@ -68,6 +68,29 @@ describe('C1: cita con versículo o rango', () => {
     expect(textsOf('Jn 3:16,18')).toEqual(['Jn 3:16']);
   });
 
+  it('la coma pegada al capítulo separa el versículo ("Jn 3,16")', () => {
+    expect(parseReference('Jn 3,16')).toEqual({ book: 'JHN', chapter: 3, verseStart: 16 });
+    expect(urlsOf('Lee Jn 3,16 hoy')).toEqual([`${B}JHN_3_16`]);
+    expect(urlsOf('Jn 3,16-18')).toEqual([`${B}JHN_3_16,17,18`]);
+    expect(textsOf('Jn 3,16-18.')).toEqual(['Jn 3,16-18']);
+  });
+
+  it('tras ":" o "." la coma sigue abriendo una lista y no un versículo', () => {
+    expect(textsOf('Jn 3.16,18')).toEqual(['Jn 3.16']);
+    expect(textsOf('Jn 3,16,18')).toEqual(['Jn 3,16']);
+    expect(textsOf('Jn 3:16-18,20')).toEqual(['Jn 3:16-18']);
+  });
+
+  it('con espacio tras la coma el número sigue siendo capítulo ("Sal 23, 24")', () => {
+    expect(urlsOf('Sal 23, 24')).toEqual([`${B}PSA_23`]);
+    expect(urlsOf('Jn 3, 16')).toEqual([`${B}JHN_3`]);
+  });
+
+  it('"Jn 3,16a" y "Jn 3,1600" no enlazan solo el capítulo', () => {
+    expect(findCitations('Jn 3,16a')).toEqual([]);
+    expect(findCitations('Jn 3,1600')).toEqual([]);
+  });
+
   it('texto sin citas da una lista vacía', () => {
     expect(findCitations('Sin citas aquí.')).toEqual([]);
     expect(findCitations('')).toEqual([]);
@@ -94,6 +117,7 @@ describe('C2: capítulo entero, cruce de capítulos y libro de un capítulo', ()
     expect(urlsOf('Jud 3')).toEqual([`${B}JUD_1_3`]);
     expect(urlsOf('Jud 1:3')).toEqual([`${B}JUD_1_3`]);
     expect(urlsOf('Jud 3-5')).toEqual([`${B}JUD_1_3,4,5`]);
+    expect(urlsOf('Jud 1,3')).toEqual([`${B}JUD_1_3`]);
   });
 
   it.each([['Abd 5', 'OBA_1_5'], ['Flm 4', 'PHM_1_4'], ['2 Jn 5', '2JN_1_5'], ['3 Jn 4', '3JN_1_4']])(

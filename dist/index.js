@@ -756,8 +756,13 @@ const NUMBER = "(\\d{1,3})";
 * 2 nombre, 3 capítulo, 4 versículo, 5 fin del rango, 6 versículo final.
 * La cita no puede pegarse a letras o números, ni seguir con otro ":n" o "-n" que no se
 * reconoció (así "Jn 3:16a" o "Jn 3:1600" no enlazan solo "Jn 3").
+* La coma pegada al capítulo también separa el versículo ("Jn 3,16"), pero solo si no hubo
+* antes ":" o "." (en "Jn 3:16,18" la coma abre una lista) y nunca tras el guion del rango
+* ("Jn 3:16-18,20" no es un cruce de capítulos). Con espacio tras la coma ("Sal 23, 24") el
+* número sigue siendo capítulo. Un capítulo sin versículo no puede seguir con ",n": así
+* "Jn 3,16a" no enlaza solo "Jn 3".
 */
-const CITATION_SOURCE = `(?<![\\p{L}\\p{N}])((?:[123]\\s*|(?:iii|ii|i)\\s+)?)(${BOOK_NAME_PATTERN})\\.?\\s*${NUMBER}(?:[:.]${NUMBER})?(?:[-–]${NUMBER}(?:[:.]${NUMBER})?)?(?![\\p{L}\\p{N}]|[:.\\-–]\\d)`;
+const CITATION_SOURCE = `(?<![\\p{L}\\p{N}])((?:[123]\\s*|(?:iii|ii|i)\\s+)?)(${BOOK_NAME_PATTERN})\\.?\\s*${NUMBER}(?:[:.,]${NUMBER}|(?!,\\d))(?:[-–]${NUMBER}(?:[:.]${NUMBER})?)?(?![\\p{L}\\p{N}]|[:.\\-–]\\d)`;
 const toNumber = (digits) => digits === void 0 ? void 0 : Number(digits);
 function numbersOf(match) {
 	return {
