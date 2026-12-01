@@ -5,5 +5,11 @@ Cada versión usa el encabezado `## [X.Y.Z] — AAAA-MM-DD`; el release de GitHu
 
 ## [Sin publicar]
 
+## [0.1.0] — 2026-12-01
+
 ### Agregado
+- `findCitations(text)`: encuentra citas bíblicas en español dentro de un texto, con posición, texto y enlace a la RV-SBT.
+- `linkify(text)`: parte el texto en segmentos de texto y de enlace.
+- `parseReference(text)`, `toUrl(ref)` y `bookByName(name)`, con los tipos `BookCode`, `Reference`, `Citation` y `Segment`.
+- Tabla de los 66 libros con códigos USFM, nombres y abreviaturas usuales (RV60 y SBT), con o sin acento, punto o numeral romano.
 - Proyecto inicial con my-software-factory (libreria-typescript).
