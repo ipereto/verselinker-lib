@@ -1,0 +1,25 @@
+# Corre `npm run verify` (tipos, lint, arquitectura, duplicación, tests y dist/ al día)
+# en cada PR y en cada push a main. /cerrar-rebanada espera este check en verde antes
+# de dejar el PR listo para el merge (ADR-0008).
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run verify

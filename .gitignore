@@ -1,0 +1,4 @@
+node_modules
+coverage
+.DS_Store
+# dist/ SE VERSIONA: los proyectos que usan la librería la instalan desde GitHub.
