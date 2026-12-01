@@ -619,9 +619,10 @@ const ROMAN_TO_DIGIT = {
 function lookupKey(name) {
 	return foldChars(name).trim().replace(ROMAN_PREFIX, (_match, roman) => ROMAN_TO_DIGIT[roman] ?? roman).replace(/[.\s]/g, "");
 }
+/** Claves de un libro: sus `aliases` (que ya incluyen el nombre sin número) con el número antepuesto. */
 function keysOf(book) {
 	const prefix = book.number === void 0 ? "" : String(book.number);
-	return [book.name, ...book.aliases].map((alias) => prefix + lookupKey(alias));
+	return book.aliases.map((alias) => prefix + lookupKey(alias));
 }
 const BOOK_BY_KEY = new Map(BOOKS.flatMap((book) => keysOf(book).map((key) => [key, book])));
 /** Datos del libro por su nombre o abreviatura; `undefined` si no es un libro. */
@@ -645,7 +646,7 @@ function escapeRegExp(text) {
 	return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 /** Alternativa de regex con todos los nombres plegados, del más largo al más corto. */
-const BOOK_NAME_PATTERN = [...new Set(BOOKS.flatMap((book) => [book.name.replace(/^\d\s*/, ""), ...book.aliases]))].map((alias) => foldChars(alias)).sort((a, b) => b.length - a.length).map((alias) => escapeRegExp(alias).replace(/\s+/g, "\\s+")).join("|");
+const BOOK_NAME_PATTERN = [...new Set(BOOKS.flatMap((book) => book.aliases))].map((alias) => foldChars(alias)).sort((a, b) => b.length - a.length).map((alias) => escapeRegExp(alias).replace(/\s+/g, "\\s+")).join("|");
 
 // src/features/citas/domain/reference.ts
 /** Ningún capítulo de la Biblia pasa de 176 versículos (Salmo 119). */
@@ -710,7 +711,8 @@ function hasValidChapters(ref) {
 }
 function hasValidVerses(ref) {
 	if (!isVerse(ref.verseStart) || !isVerse(ref.verseEnd)) return false;
-	if (ref.verseEnd === void 0 || ref.endChapter !== void 0) return true;
+	if (ref.endChapter !== void 0) return ref.verseStart === void 0 === (ref.verseEnd === void 0);
+	if (ref.verseEnd === void 0) return true;
 	return ref.verseStart !== void 0 && ref.verseEnd >= ref.verseStart;
 }
 /**

@@ -21,7 +21,7 @@ Las citas en español son ambiguas ("Mi", "Is", "Am" son palabras comunes; "Jn",
 - **Enlazar todos los versículos de un rango que cruza capítulos:** no se aprobó; se enlaza solo el primer versículo.
 
 ## Consecuencias
-- ✅ No se enlazan palabras comunes (Mi, He, Is, Am, Os) que parecen libros.
+- ⚠️ Las palabras comunes que parecen libros (Mi, He, Is, Am, Os) no se enlazan en minúscula ("mi 2 hijos"), pero sí al inicio de una oración, porque la regla solo exige mayúscula inicial: "He 3 veces…" enlaza `HEB_3`.
 - ✅ Un solo formato de enlace, fácil de cambiar en un lugar si la RV-SBT cambia.
 - ⚠️ Un nombre en minúsculas dentro de un texto no se enlaza: quien escribe debe usar mayúscula.
 - ⚠️ Las citas con varios rangos separados por coma pierden el resto: revisar si hace falta más adelante.

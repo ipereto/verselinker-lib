@@ -31,6 +31,7 @@ Quien escribe una cita en español ("Juan 3:16", "1 Co 13:4-7", "Sal 23") obtien
 ## Reglas de negocio
 **Reconocimiento en un texto**
 - El libro se reconoce en un texto solo si su nombre empieza con mayúscula: "Mi 5:2" enlaza, "mi 2 hijos" no. Motivo: Mi, He, Is, Am y Os son también palabras comunes.
+- ⚠️ Consecuencia: al inicio de una oración esas palabras sí se enlazan, porque la regla solo exige mayúscula inicial ("He 3 veces…" da `HEB_3`).
 - La cita no puede estar pegada a letras o números, ni seguir con otro `:n` o `-n` no reconocido: "Jn 3:16a" y "Jn 3:1600" no enlazan.
 - La puntuación final no entra en la cita: "(Jn 3:16)." enlaza "Jn 3:16".
 - Con `parseReference` y `bookByName` el libro también vale en minúsculas ("jn 3:16").

@@ -13,9 +13,10 @@ function lookupKey(name: string): string {
     .replace(/[.\s]/g, '');
 }
 
+/** Claves de un libro: sus `aliases` (que ya incluyen el nombre sin número) con el número antepuesto. */
 function keysOf(book: BookData): string[] {
   const prefix = book.number === undefined ? '' : String(book.number);
-  return [book.name, ...book.aliases].map((alias) => prefix + lookupKey(alias));
+  return book.aliases.map((alias) => prefix + lookupKey(alias));
 }
 
 const BOOK_BY_KEY: ReadonlyMap<string, BookData> = new Map(
@@ -51,7 +52,7 @@ function escapeRegExp(text: string): string {
 
 /** Alternativa de regex con todos los nombres plegados, del más largo al más corto. */
 export const BOOK_NAME_PATTERN: string = [
-  ...new Set(BOOKS.flatMap((book) => [book.name.replace(/^\d\s*/, ''), ...book.aliases])),
+  ...new Set(BOOKS.flatMap((book) => book.aliases)),
 ]
   .map((alias) => foldChars(alias))
   .sort((a, b) => b.length - a.length)

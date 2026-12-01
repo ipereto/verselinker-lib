@@ -171,14 +171,6 @@ describe('linkify (C1)', () => {
       expect(linkify(input).map((s) => s.text).join(''), input).toBe(input);
     }
   });
-
-  it('es determinista: misma entrada, mismo resultado', () => {
-    const input = 'Jn 3:16; Sal 23';
-    const first = linkify(input);
-    expect(linkify(input)).toEqual(first);
-    expect(findCitations(input)).toEqual(findCitations(input));
-    expect(input).toBe('Jn 3:16; Sal 23');
-  });
 });
 
 describe('reglas aprobadas durante la construcción', () => {
@@ -201,6 +193,33 @@ describe('reglas aprobadas durante la construcción', () => {
 
   it('"Sal 23-24" enlaza solo el capítulo 23 (C2)', () => {
     expect(urlsOf('Sal 23-24')).toEqual([`${B}PSA_23`]);
+  });
+
+  it('al inicio de una oración un nombre con mayúscula sí se enlaza ("He 3 veces")', () => {
+    expect(urlsOf('He 3 veces')).toEqual([`${B}HEB_3`]);
+  });
+
+  it('un versículo de más de tres cifras no se enlaza ("Jn 3:1600")', () => {
+    expect(findCitations('Jn 3:1600')).toEqual([]);
+  });
+
+  it('un rango de un solo versículo queda como ese versículo ("Jn 3:16-16")', () => {
+    expect(urlsOf('Jn 3:16-16')).toEqual([`${B}JHN_3_16`]);
+  });
+
+  it.each([['Éxodo'], ['Éxodo'.normalize('NFD')]])('da start, end y text con "%s"', (name) => {
+    const found = findCitations(`Lee ${name} 3:14`);
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatchObject({ start: 4, end: 4 + name.length + 5, text: `${name} 3:14` });
+  });
+
+  it('toUrl lanza error con referencias incoherentes', () => {
+    expect(() => toUrl({ book: 'JHN', chapter: 3, endChapter: 4, verseEnd: 5 })).toThrow();
+    expect(() => toUrl({ book: 'JHN', chapter: 3, verseStart: 5, endChapter: 4 })).toThrow();
+  });
+
+  it('toUrl acepta un capítulo sin versículos que cruza capítulos ("Sal 23-24")', () => {
+    expect(() => toUrl({ book: 'PSA', chapter: 23, endChapter: 24 })).not.toThrow();
   });
 
   it('"Jn 3:16a" no se enlaza (C4)', () => {

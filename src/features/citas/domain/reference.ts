@@ -49,7 +49,8 @@ function hasValidChapters(ref: Reference): boolean {
 
 function hasValidVerses(ref: Reference): boolean {
   if (!isVerse(ref.verseStart) || !isVerse(ref.verseEnd)) return false;
-  if (ref.verseEnd === undefined || ref.endChapter !== undefined) return true;
+  if (ref.endChapter !== undefined) return (ref.verseStart === undefined) === (ref.verseEnd === undefined);
+  if (ref.verseEnd === undefined) return true;
   return ref.verseStart !== undefined && ref.verseEnd >= ref.verseStart;
 }
 
