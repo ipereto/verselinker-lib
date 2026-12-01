@@ -1,0 +1,44 @@
+{
+  "name": "verselinker-lib",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Librería TypeScript construida con my-software-factory",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "sideEffects": false,
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=22.18.0"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "check:arch": "depcruise src --config .dependency-cruiser.cjs",
+    "check:dup": "jscpd src",
+    "build": "tsdown",
+    "check:dist": "node scripts/check-dist.mjs",
+    "format": "prettier --write .",
+    "verify": "npm run typecheck && npm run lint && npm run check:arch && npm run check:dup && npm test && npm run check:dist"
+  },
+  "devDependencies": {
+    "@eslint/js": "~10.0.1",
+    "dependency-cruiser": "~18.9.0",
+    "eslint": "~10.16.0",
+    "jscpd": "~5.4.3",
+    "prettier": "~3.10.1",
+    "tsdown": "~0.23.7",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "~8.74.0",
+    "vitest": "~5.1.2"
+  }
+}

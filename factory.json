@@ -1,0 +1,24 @@
+{
+  "stack": "libreria-typescript",
+  "commands": {
+    "typecheck": "npm run typecheck",
+    "lint": "npm run lint",
+    "lintFile": "npx eslint --fix",
+    "test": "npm test",
+    "arch": "npm run check:arch",
+    "dup": "npm run check:dup",
+    "build": "npm run build",
+    "verify": "npm run verify"
+  },
+  "hooks": {
+    "lintOnEdit": true,
+    "requiere": "node_modules/.bin/eslint",
+    "lintExtensions": [".ts", ".js", ".mjs"]
+  },
+  "paths": {
+    "features": "src/features",
+    "shared": "src/shared",
+    "backlog": "docs/backlog.md",
+    "adr": "docs/adr"
+  }
+}
